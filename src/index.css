@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", "Yu Gothic", "YuGothic", "游ゴシック体", sans-serif;
+  --font-serif: "Cormorant Garamond", "Yu Gothic", "YuGothic", "游ゴシック体", sans-serif;
+  --font-mono: "IBM Plex Mono", "Yu Gothic", "YuGothic", "游ゴシック体", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #F5F5F2;
+    --bg-surface: #FFFFFF;
+    --ink-primary: #111111;
+    --ink-secondary: #777777;
+    --rule-hairline: #D0D0D0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical Japanese/archival book spine typography (English automatically rotates 90deg sideways) */
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Full sideways spine typography (all characters rotated 90deg along the spine) */
+.writing-sideways-rl {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+}
+
+.writing-horizontal-tb {
+  writing-mode: horizontal-tb;
+}
+
+/* Custom hairline scrollbars for shelves on horizontal overflow */
+.specimen-scroll::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+.specimen-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.specimen-scroll::-webkit-scrollbar-thumb {
+  background: #D0D0D0;
+}
+
+.specimen-scroll::-webkit-scrollbar-thumb:hover {
+  background: #777777;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
